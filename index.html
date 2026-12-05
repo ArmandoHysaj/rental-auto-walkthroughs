@@ -6,20 +6,20 @@
 <style>
 :root{--fg:#1d1b24;--muted:#6b6878;--line:#e6e3ee;--bg:#faf9fc;--ok:#1f7a4d;--bad:#b42318;--skip:#8a6d00;--accent:#3B0D81}
 *{box-sizing:border-box}body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
-main{max-width:1180px;margin:0 auto;padding:32px 24px 80px}h1{font-size:28px;margin:0 0 4px}h2{margin:44px 0 12px;font-size:20px;border-bottom:2px solid var(--accent);padding-bottom:6px}
+main{max-width:1180px;margin:0 auto;padding:32px max(4vw,14px) 80px}code{overflow-wrap:anywhere}h1{font-size:28px;margin:0 0 4px}h2{margin:44px 0 12px;font-size:20px;border-bottom:2px solid var(--accent);padding-bottom:6px}
 h3{font-size:15px;margin:22px 0 8px}.muted{color:var(--muted)}code{font:13px ui-monospace,Menlo,monospace;background:#efecf5;padding:1px 5px;border-radius:4px}
 nav a{margin-right:16px;color:var(--accent)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.card .n{font-size:24px;font-weight:700}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}th{background:#f3f1f8;font-size:13px}
 td.c,div.c{font:12px ui-monospace,Menlo,monospace;color:var(--muted);white-space:nowrap}ul.commits{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
 .b{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;color:#fff}.ok{background:var(--ok)}.bad{background:var(--bad)}.skip{background:var(--skip)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}.scroll{overflow-x:auto}*{min-width:0}.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
 .tile video{width:100%;border-radius:6px;background:#000;max-height:420px}.novid{padding:30px 0;text-align:center;font-size:13px}.tile .t{font-size:13px;margin:6px 0 2px}pre.err{white-space:pre-wrap;font-size:12px;background:#fff4f2;border:1px solid #f3c7c0;padding:8px;border-radius:6px}
 .wt video{width:100%;border-radius:8px;background:#000}.wt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:18px}
 .note{background:#fff;border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:10px 0}.warn{border-left-color:var(--bad);background:#fff7f5}
 </style></head><body><main>
 <h1>Rental Auto: audit fixes, e2e and walkthroughs</h1>
-<p class="muted">Rental Auto is a car-rental marketplace for Albania (Next.js 16, Firebase, Stripe). Generated 5 Dec 2026, 21:45 (Tirana time) from main at <code>ce11189c</code>. Security-related details are left off this public copy.</p>
+<p class="muted">Rental Auto is a car-rental marketplace for Albania (Next.js 16, Firebase, Stripe). Generated 5 Dec 2026, 21:48 (Tirana time) from main at <code>ce11189c</code>. Security-related details are left off this public copy.</p>
 <nav><a href="#status">Status</a><a href="#walkthroughs">Narrated walkthroughs</a><a href="#e2e">E2E videos</a><a href="#pending">Done today</a><a href="#merged">What was merged</a><a href="#conflicts">Merge notes</a><a href="#open">Open items</a></nav>
 
 <h2 id="status">Status</h2>
@@ -223,7 +223,7 @@ td.c,div.c{font:12px ui-monospace,Menlo,monospace;color:var(--muted);white-space
 <div class="t"><span class="b ok">passed</span> cookie preferences panel at 360x740 › buttons sit in clean rows (it) <span class="muted">0:04</span></div></div></div>
 
 <h2 id="merged">What was merged (in order)</h2>
-<table><tr><th>#</th><th>Branch</th><th>What it does</th><th>Size</th></tr>
+<div class="scroll"><table><tr><th>#</th><th>Branch</th><th>What it does</th><th>Size</th></tr>
 <tr><td>1</td><td><code>fix/booking-lock-release</code><div class="c muted">21290ff2</div></td><td>Booking availability reliability fix. Also brings in the Firestore read-cost cuts every branch was built on.</td><td class="c">14 files 866+ 19−</td></tr>
 <tr><td>2</td><td><code>fix/booking-access-and-locale-routing</code><div class="c muted">cea33b25</div></td><td>Guest booking links, account pages and city slugs route correctly instead of 404ing.<ul class="commits"><li>610e76b6 Fix proxy routing for guest links, account pages and city slugs</li><li>0eeb6a59 Let the chat account-link e2e land on login when signed out</li></ul></td><td class="c">4 files 587+ 35−</td></tr>
 <tr><td>3</td><td><code>fix/booking-data-redaction</code><div class="c muted">165d885a</div></td><td>Security hardening.</td><td class="c">8 files 1166+ 54−</td></tr>
@@ -246,7 +246,7 @@ td.c,div.c{font:12px ui-monospace,Menlo,monospace;color:var(--muted);white-space
 <tr><td>20</td><td><code>fix/chat-localized-answers</code><div class="c muted">c43cca81</div></td><td>Grounded chat answers are quoted in the visitor's language.<ul class="commits"><li>bed05e42 Quote grounded chat answers in the visitor's language</li></ul></td><td class="c">11 files 2175+ 238−</td></tr>
 <tr><td>21</td><td><code>fix/host-guard-return-url</code><div class="c muted">8cf228f7</div></td><td>Signed-out hosts go back to the page they opened after login, not the dashboard.<ul class="commits"><li>194223fc Return signed-out hosts to the page they opened, not the dashboard</li></ul></td><td class="c">12 files 133+ 20−</td></tr>
 <tr><td>22</td><td><code>fix/mobile-360-layout</code><div class="c muted">c60e10b7</div></td><td>At 360px wide: breadcrumb stays on one line, cookie banner is compact.<ul class="commits"><li>0a5d4144 Keep the breadcrumb on one line and shrink the cookie banner at 360px</li></ul></td><td class="c">3 files 228+ 13−</td></tr>
-<tr><td>23</td><td><code>fix/e2e-streamed-sidebar-locator</code><div class="c muted">ce11189c</div></td><td>Test-only fix: VDP pricing e2e matches only the visible booking sidebar while the page streams in.<ul class="commits"><li>d68c674d Match only the visible booking sidebar in the VDP pricing e2e</li></ul></td><td class="c">2 files 9+ 1−</td></tr></table>
+<tr><td>23</td><td><code>fix/e2e-streamed-sidebar-locator</code><div class="c muted">ce11189c</div></td><td>Test-only fix: VDP pricing e2e matches only the visible booking sidebar while the page streams in.<ul class="commits"><li>d68c674d Match only the visible booking sidebar in the VDP pricing e2e</li></ul></td><td class="c">2 files 9+ 1−</td></tr></table></div>
 
 <h2 id="conflicts">Merge notes</h2>
 <ul>
